@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b87">
+<title>พลิกเตือน เพื่อนดูแล | PRESSURE CARE DUO</title>
+<style>
+:root{--navy:#164e63;--blue:#176b87;--pale:#eaf6fa;--ink:#18313b;--muted:#617780;--white:#fff;--line:#d7e8ed}
+*{box-sizing:border-box}body{margin:0;background:#f3f8fa;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+header{background:linear-gradient(135deg,#164e63,#2186a3);color:white;padding:26px 20px 30px;text-align:center}
+header h1{font-size:25px;margin:0 0 5px}header p{margin:0;opacity:.9;font-size:13px;letter-spacing:.5px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.status{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:-10px;box-shadow:0 6px 20px #164e6312}
+.status small{color:var(--muted)}.next{font-size:27px;font-weight:800;color:var(--blue);margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e6f2f6;color:var(--navy);border:1px solid var(--line)}
+button.danger{background:#fff0f0;color:#a33;border:1px solid #f2cccc}
+input[type=time]{padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;color:var(--ink);background:white}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+.tab{background:#e3f0f4;color:var(--navy);padding:11px 5px;font-size:13px}
+.tab.active{background:var(--blue);color:white}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel.active{display:block}.panel h2{font-size:19px;margin:0 0 12px;color:var(--navy)}
+.panel p,.panel li{line-height:1.75}.panel ul{padding-left:22px}
+.pose{display:flex;align-items:center;gap:12px;background:var(--pale);padding:12px;border-radius:12px;margin:9px 0}
+.pose b{font-size:16px}.time{margin-left:auto;color:var(--blue);font-weight:800}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>พลิกเตือน เพื่อนดูแล</h1>
+  <p>PRESSURE CARE DUO · ระบบเตือนเปลี่ยนท่าผู้ป่วยทุก 2 ชั่วโมง</p>
+</header>
+<main>
+  <section class="status">
+    <small>สถานะการแจ้งเตือน</small>
+    <div class="next" id="nextPose">ยังไม่ได้เริ่มตั้งเวลา</div>
+    <div class="clock" id="nextTime">ตั้งเวลาเริ่มต้น แล้วกดเริ่มแจ้งเตือน</div>
+    <div class="row" style="margin-top:14px">
+      <button id="startBtn">เริ่มแจ้งเตือน</button>
+      <button class="secondary" id="testBtn">ทดสอบเสียง</button>
+      <button class="danger" id="stopBtn">หยุด</button>
+    </div>
+    <p class="notice">เสียงจะแจ้งเฉพาะชื่อท่าพร้อมเวลา เช่น “14 นาฬิกา ตะแคงซ้าย” ไม่อ่านเนื้อหาความรู้</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="benefit">1 ประโยชน์</button>
+    <button class="tab" data-tab="poses">2 ท่าทาง</button>
+    <button class="tab" data-tab="why">3 เหตุผล</button>
+    <button class="tab" data-tab="caution">4 ข้อควรระวัง</button>
+  </div>
+
+  <section class="panel active" id="benefit">
+    <h2>ประโยชน์ของการพลิกตะแคงตัว</h2>
+    <p>การเปลี่ยนท่าผู้ป่วยอย่างสม่ำเสมอช่วยลดแรงกดบริเวณปุ่มกระดูก ลดความเสี่ยงการเกิดแผลกดทับ และช่วยให้ผู้ป่วยรู้สึกสบายขึ้น ควรประเมินสภาพผิวหนังและความเสี่ยงของผู้ป่วยร่วมด้วย</p>
+    <ul>
+      <li>สลับท่านอนหงาย ตะแคงซ้าย และตะแคงขวาตามแผนการดูแล</li>
+      <li>ใช้หมอนหรืออุปกรณ์รองรับบริเวณที่เหมาะสม เช่น หลัง ข้อเข่า และข้อเท้า เพื่อลดแรงกด</li>
+      <li>แจ้งผู้ป่วยก่อนเคลื่อนย้ายทุกครั้ง และขยับอย่างนุ่มนวล</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="poses">
+    <h2>ตารางท่าทางการพลิกตัว</h2>
+    <p>ตัวอย่างการสลับท่าทุก 2 ชั่วโมง เริ่มต้นด้วยท่านอนหงาย</p>
+    <div id="scheduleList"></div>
+    <p class="notice">หมายเหตุ: ลำดับตัวอย่างแก้เวลา 24.00 เป็น 22.00 และเพิ่ม 24.00 (เที่ยงคืน) ให้ครบช่วงทุก 2 ชั่วโมง</p>
+  </section>
+
+  <section class="panel" id="why">
+    <h2>เหตุผลสำคัญที่ต้องพลิกตัว</h2>
+    <ul>
+      <li><b>ป้องกันแผลกดทับ:</b> การอยู่ท่าเดิมนานทำให้เนื้อเยื่อบริเวณปุ่มกระดูกถูกกดและเลือดมาเลี้ยงลดลง</li>
+      <li><b>ช่วยลดภาวะแทรกซ้อนทางปอด:</b> การปรับท่าและจัดท่าที่เหมาะสมอาจช่วยให้หายใจและระบายเสมหะได้ดีขึ้น ทั้งนี้ไม่สามารถทดแทนการดูแลทางเดินหายใจ</li>
+      <li><b>ลดข้อติดและกล้ามเนื้อลีบ:</b> ส่งเสริมการเปลี่ยนท่าและการเคลื่อนไหวตามความสามารถ</li>
+      <li><b>ส่งเสริมการไหลเวียนเลือด:</b> ลดการกดทับต่อเนื่องและช่วยจัดท่าแขนขาให้เหมาะสม</li>
+      <li><b>เพิ่มความสุขสบาย:</b> ลดความไม่สบายจากการถูกกดบริเวณเดิมเป็นเวลานาน</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="caution">
+    <h2>ข้อควรระวัง</h2>
+    <ul>
+      <li>ห้ามบิดหรือหมุนตัวอย่างรุนแรง โดยเฉพาะผู้สูงอายุหรือผู้ที่สงสัยกระดูกเปราะบาง</li>
+      <li>ตรวจสอบสายสวน สายให้อาหาร สายน้ำเกลือ และอุปกรณ์ต่าง ๆ ไม่ให้ดึงรั้งหรือพับงอ</li>
+      <li>หลีกเลี่ยงท่าคว่ำหน้า เว้นแต่มีแผนการรักษาและผู้เชี่ยวชาญกำกับ</li>
+      <li>ตรวจผิวหนังบริเวณปุ่มกระดูก หากพบรอยแดงที่กดแล้วไม่จาง ผิวหนังผิดปกติ หรือมีแผล ให้แจ้งพยาบาล/บุคลากรสุขภาพ ไม่ควรนวดบริเวณรอยแดง</li>
+      <li>ที่นอนลดแรงกดและหมอนรองช่วยเสริมการป้องกัน แต่ไม่ควรใช้เป็นเหตุให้ลดความถี่การเปลี่ยนท่าเอง</li>
+    </ul>
+    <p class="notice">ความถี่ในการเปลี่ยนท่าต้องปรับตามสภาพผิวหนัง ความเสี่ยง โรคประจำตัว ความทนต่อท่า และแผนการรักษาของทีมสุขภาพ ไม่ใช่ทุกคนต้องใช้ช่วงเวลา 2 ชั่วโมงเท่ากัน</p>
+  </section>
+
+  <section class="panel">
+    <h2>ตั้งค่าเวลาเริ่มต้น</h2>
+    <div class="row">
+      <div><label for="startTime">เวลาเริ่มต้นท่านอนหงาย</label><input id="startTime" type="time" value="12:00"></div>
+      <div><label for="interval">ช่วงเวลาแจ้งเตือน</label><input id="interval" value="2 ชั่วโมง" disabled></div>
+    </div>
+    <p class="notice">ระบบจะเริ่มนับจากเวลาที่ตั้งไว้ และแจ้งท่าถัดไปทุก 2 ชั่วโมง</p>
+  </section>
+  <footer>PRESSURE CARE DUO · ใช้เป็นเครื่องมือช่วยเตือน ไม่ทดแทนการประเมินและแผนการพยาบาล</footer>
+</main>
+<script>
+const positions=["นอนหงาย","ตะแคงซ้าย","ตะแคงขวา"];
+let timer=null, running=false, nextAt=null, step=0;
+const $=id=>document.getElementById(id);
+const list=$("scheduleList");
+function fmt(d){return d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",hour12:false})}
+function renderSchedule(){
+  list.innerHTML="";
+  for(let i=0;i<7;i++){
+    const d=new Date(2000,0,1,12+i*2,0);
+    const p=positions[i%3];
+    const div=document.createElement("div");div.className="pose";
+    div.innerHTML=`<b>${p}</b><span class="time">${fmt(d)} น.</span>`;
+    list.appendChild(div);
+  }
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){alert("อุปกรณ์นี้ไม่รองรับเสียงอ่าน");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="th-TH";u.rate=.88;u.pitch=1;
+  speechSynthesis.speak(u);
+}
+function updateStatus(){
+  if(!running)return;
+  $("nextPose").textContent=positions[step%3];
+  $("nextTime").textContent="แจ้งเตือนครั้งถัดไป "+fmt(nextAt)+" น. · "+nextAt.toLocaleDateString("th-TH");
+}
+function notify(){
+  if(!running)return;
+  const now=new Date();
+  const message=fmt(now)+" นาฬิกา "+positions[step%3];
+  speak(message);
+  if("Notification" in window && Notification.permission==="granted"){
+    new Notification("พลิกเตือน เพื่อนดูแล",{body:message});
+  }
+  step++;
+  nextAt=new Date(nextAt.getTime()+2*60*60*1000);
+  updateStatus();
+}
+function tick(){
+  if(!running)return;
+  const now=new Date();
+  if(now>=nextAt){notify();}
+}
+$("startBtn").addEventListener("click",async()=>{
+  if(!("speechSynthesis" in window)){alert("เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน");return}
+  if("Notification" in window && Notification.permission==="default"){
+    try{await Notification.requestPermission()}catch(e){}
+  }
+  const [h,m]=$("startTime").value.split(":").map(Number);
+  const now=new Date();
+  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0);
+  // First reminder occurs two hours after the initial supine position.
+  nextAt=new Date(start.getTime()+2*60*60*1000);
+  step=1;
+  while(nextAt<=now){nextAt=new Date(nextAt.getTime()+2*60*60*1000);step++}
+  running=true;
+  if(timer)clearInterval(timer);
+  updateStatus();
+  timer=setInterval(tick,1000);
+  speak("เริ่มระบบแจ้งเตือน พลิกเตือน เพื่อนดูแล");
+  $("startBtn").textContent="กำลังแจ้งเตือน";
+});
+$("stopBtn").addEventListener("click",()=>{
+  running=false;if(timer)clearInterval(timer);timer=null;
+  speechSynthesis?.cancel();
+  $("nextPose").textContent="หยุดการแจ้งเตือน";
+  $("nextTime").textContent="กดเริ่มแจ้งเตือนเมื่อต้องการใช้งานอีกครั้ง";
+  $("startBtn").textContent="เริ่มแจ้งเตือน";
+});
+$("testBtn").addEventListener("click",()=>{
+  const now=new Date();speak(fmt(now)+" นาฬิกา ตะแคงซ้าย");
+});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
+}));
+renderSchedule();
+</script>
+</body>
+</html>
